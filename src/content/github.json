@@ -1,11 +1,19 @@
 {
-  "syncedAt": "2026-11-23",
+  "syncedAt": "2026-11-30",
   "stats": {
-    "mergedPrs": 24,
+    "mergedPrs": 25,
     "issuesFiled": 25,
-    "publicRepos": 62
+    "publicRepos": 63
   },
   "contributions": [
+    {
+      "repo": "internetarchive/openlibrary",
+      "number": 14559,
+      "title": "Remove the unused sitemap generator in openlibrary/data",
+      "date": "2026-11-24",
+      "status": "merged",
+      "href": "https://github.com/internetarchive/openlibrary/pull/14559"
+    },
     {
       "repo": "internetarchive/openlibrary",
       "number": 14594,
@@ -237,14 +245,6 @@
       "date": "2026-11-23",
       "status": "review",
       "href": "https://github.com/hyperjump-io/json-schema/pull/162"
-    },
-    {
-      "repo": "hyperjump-io/json-schema",
-      "number": 161,
-      "title": "Percent-encode \"#\" in URI fragments",
-      "date": "2026-11-23",
-      "status": "review",
-      "href": "https://github.com/hyperjump-io/json-schema/pull/161"
     }
   ],
   "prStatus": {
@@ -261,7 +261,7 @@
     "https://github.com/internetarchive/openlibrary/pull/14568": "merged",
     "https://github.com/internetarchive/openlibrary/pull/14563": "merged",
     "https://github.com/internetarchive/openlibrary/pull/14562": "merged",
-    "https://github.com/internetarchive/openlibrary/pull/14559": "review",
+    "https://github.com/internetarchive/openlibrary/pull/14559": "merged",
     "https://github.com/hyperjump-io/json-schema/pull/153": "closed",
     "https://github.com/internetarchive/infogami/pull/288": "review",
     "https://github.com/internetarchive/openlibrary/pull/14395": "review",
