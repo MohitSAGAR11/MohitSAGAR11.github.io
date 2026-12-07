@@ -1,9 +1,9 @@
 {
-  "syncedAt": "2026-11-30",
+  "syncedAt": "2026-12-07",
   "stats": {
     "mergedPrs": 25,
-    "issuesFiled": 25,
-    "publicRepos": 63
+    "issuesFiled": 27,
+    "publicRepos": 64
   },
   "contributions": [
     {
@@ -183,6 +183,14 @@
       "href": "https://github.com/internetarchive/openlibrary/pull/13671"
     },
     {
+      "repo": "internetarchive/openlibrary",
+      "number": 14881,
+      "title": "Link i18n pages to their other language versions with hreflang",
+      "date": "2026-12-03",
+      "status": "review",
+      "href": "https://github.com/internetarchive/openlibrary/pull/14881"
+    },
+    {
       "repo": "hyperjump-io/json-schema",
       "number": 178,
       "title": "Report a failing keyword in BASIC when its subschemas didn't say why",
@@ -237,17 +245,10 @@
       "date": "2026-11-23",
       "status": "review",
       "href": "https://github.com/hyperjump-io/json-schema/pull/164"
-    },
-    {
-      "repo": "hyperjump-io/json-schema",
-      "number": 162,
-      "title": "Throw when registering over a schema with a different $id",
-      "date": "2026-11-23",
-      "status": "review",
-      "href": "https://github.com/hyperjump-io/json-schema/pull/162"
     }
   ],
   "prStatus": {
+    "https://github.com/internetarchive/openlibrary/pull/14881": "review",
     "https://github.com/hyperjump-io/json-schema/pull/178": "review",
     "https://github.com/hyperjump-io/json-schema/pull/176": "review",
     "https://github.com/hyperjump-io/json-schema/pull/174": "review",
@@ -264,7 +265,7 @@
     "https://github.com/internetarchive/openlibrary/pull/14559": "merged",
     "https://github.com/hyperjump-io/json-schema/pull/153": "closed",
     "https://github.com/internetarchive/infogami/pull/288": "review",
-    "https://github.com/internetarchive/openlibrary/pull/14395": "review",
+    "https://github.com/internetarchive/openlibrary/pull/14395": "closed",
     "https://github.com/internetarchive/openlibrary/pull/14349": "review",
     "https://github.com/hyperjump-io/json-schema-errors/pull/303": "merged",
     "https://github.com/hyperjump-io/json-schema/pull/146": "closed",
