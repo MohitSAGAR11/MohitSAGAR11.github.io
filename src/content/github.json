@@ -1,11 +1,27 @@
 {
-  "syncedAt": "2026-12-07",
+  "syncedAt": "2026-12-14",
   "stats": {
-    "mergedPrs": 25,
+    "mergedPrs": 28,
     "issuesFiled": 27,
     "publicRepos": 64
   },
   "contributions": [
+    {
+      "repo": "hyperjump-io/json-schema",
+      "number": 162,
+      "title": "Throw when registering over a schema with a different $id",
+      "date": "2026-12-07",
+      "status": "merged",
+      "href": "https://github.com/hyperjump-io/json-schema/pull/162"
+    },
+    {
+      "repo": "hyperjump-io/json-schema",
+      "number": 161,
+      "title": "Percent-encode \"#\" in URI fragments",
+      "date": "2026-12-07",
+      "status": "merged",
+      "href": "https://github.com/hyperjump-io/json-schema/pull/161"
+    },
     {
       "repo": "internetarchive/openlibrary",
       "number": 14559,
@@ -229,22 +245,6 @@
       "date": "2026-11-23",
       "status": "review",
       "href": "https://github.com/hyperjump-io/json-schema/pull/169"
-    },
-    {
-      "repo": "hyperjump-io/json-schema",
-      "number": 167,
-      "title": "Report identifiers that can't be parsed as a URL",
-      "date": "2026-11-23",
-      "status": "review",
-      "href": "https://github.com/hyperjump-io/json-schema/pull/167"
-    },
-    {
-      "repo": "hyperjump-io/json-schema",
-      "number": 164,
-      "title": "Look up keywords by name with Object.hasOwn",
-      "date": "2026-11-23",
-      "status": "review",
-      "href": "https://github.com/hyperjump-io/json-schema/pull/164"
     }
   ],
   "prStatus": {
@@ -256,8 +256,8 @@
     "https://github.com/hyperjump-io/json-schema/pull/169": "review",
     "https://github.com/hyperjump-io/json-schema/pull/167": "review",
     "https://github.com/hyperjump-io/json-schema/pull/164": "review",
-    "https://github.com/hyperjump-io/json-schema/pull/162": "review",
-    "https://github.com/hyperjump-io/json-schema/pull/161": "review",
+    "https://github.com/hyperjump-io/json-schema/pull/162": "merged",
+    "https://github.com/hyperjump-io/json-schema/pull/161": "merged",
     "https://github.com/internetarchive/openlibrary/pull/14594": "merged",
     "https://github.com/internetarchive/openlibrary/pull/14568": "merged",
     "https://github.com/internetarchive/openlibrary/pull/14563": "merged",
@@ -269,7 +269,7 @@
     "https://github.com/internetarchive/openlibrary/pull/14349": "review",
     "https://github.com/hyperjump-io/json-schema-errors/pull/303": "merged",
     "https://github.com/hyperjump-io/json-schema/pull/146": "closed",
-    "https://github.com/json-schema-org/JSON-Schema-Test-Suite/pull/1262": "review",
+    "https://github.com/json-schema-org/JSON-Schema-Test-Suite/pull/1262": "merged",
     "https://github.com/hyperjump-io/json-language-server/pull/186": "merged",
     "https://github.com/hyperjump-io/json-schema-formats/pull/27": "closed",
     "https://github.com/json-schema-org/JSON-Schema-Test-Suite/pull/1254": "merged",
