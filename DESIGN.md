@@ -1,11 +1,11 @@
 # Design direction
 
 ## Thesis
-"I find the bug, file it, fix it." The site is organised around that loop. The hero states it,
-the open-source section proves it with real issue → PR trails, and the projects show the same
-first-principles habit applied to my own code.
+"Backends that hold up. AI that checks itself." The hero proves the first half with a working model of
+my distributed cache that visitors can break. The projects carry the second half, and open source
+supports both with real issue → PR trails.
 
-Audience: recruiters for backend/AI internships, and open-source maintainers (GSoC).
+Audience: recruiters for backend/AI internships first, open-source maintainers second.
 
 ## References (traits taken, nothing copied)
 - tajmirul.site: dark canvas, condensed uppercase display type, a single accent, numbered project
@@ -25,5 +25,5 @@ Audience: recruiters for backend/AI internships, and open-source maintainers (GS
 - Reveals 0.9s, word stagger 0.05s, row stagger 0.07s, trigger at `top 82%`, play once.
 - `prefers-reduced-motion`: no Lenis, no preloader, no canvas, final states rendered immediately.
 - Each animation needs a reason: the preloader marks the entrance (once per session), heading reveals set reading
-  order, the scrubbed about text sets reading pace, the dock indicator shows where you are, the project preview
-  shows what a row contains.
+  order, the scrubbed about text sets reading pace, the dock indicator shows where you are, the hero ring shows
+  keys moving when a node fails, and the project clips show the product working.

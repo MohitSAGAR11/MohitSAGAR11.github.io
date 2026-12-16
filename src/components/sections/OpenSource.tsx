@@ -1,4 +1,5 @@
-import { bugTrails, contributions } from "@/content/site";
+import { bugTrails, contributions, stats } from "@/content/site";
+import { CountUp } from "@/components/motion/CountUp";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { formatDate, repoName } from "@/lib/text";
@@ -13,9 +14,9 @@ const HEADING = [
 
 export function OpenSource() {
   return (
-    <section id="open-source" aria-labelledby="oss-heading" className="mx-auto max-w-7xl px-5 py-32 sm:px-8 sm:py-40">
-      <SectionLabel index="02">Open source</SectionLabel>
-      <div className="mb-16 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+    <section id="open-source" aria-labelledby="oss-heading" className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
+      <SectionLabel index="04">Open source</SectionLabel>
+      <div className="mb-12 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
         <SplitHeading id="oss-heading" lines={HEADING} className="text-[clamp(3.5rem,11vw,9rem)]" />
         <p className="max-w-md text-muted">
           Mostly{" "}
@@ -26,15 +27,26 @@ export function OpenSource() {
           <a href="https://github.com/hyperjump-io" target="_blank" rel="noopener noreferrer" className="text-bone underline decoration-dim underline-offset-4 hover:decoration-amber">
             hyperjump
           </a>{" "}
-          JSON Schema libraries. Where I can, I file the bug before I fix it, so the maintainers see the problem
-          before they see my patch.
+          JSON Schema libraries, whose validator gets about 500K downloads a week on npm. I find the bug, file it,
+          then fix it, so maintainers see the problem before they see my patch.
         </p>
       </div>
+
+      <dl className="mb-12 grid grid-cols-3 gap-6 border-t border-line pt-8">
+        {stats.map((stat) => (
+          <div key={stat.label} className="flex flex-col-reverse justify-end gap-1">
+            <dt className="text-xs leading-snug text-muted sm:text-sm">{stat.label}</dt>
+            <dd className="display text-5xl text-amber sm:text-7xl">
+              <CountUp value={stat.value} suffix={stat.suffix} />
+            </dd>
+          </div>
+        ))}
+      </dl>
 
       <h3 className="label mb-5">Bug trails</h3>
       <BugTrails trails={bugTrails} />
 
-      <h3 className="label mt-20 mb-5">Pull requests</h3>
+      <h3 className="label mt-14 mb-5">Recent pull requests</h3>
       <Reveal as="ul" className="border-t border-line">
         {contributions.map((pr) => (
           <li key={pr.href} data-reveal-item className="border-b border-line">

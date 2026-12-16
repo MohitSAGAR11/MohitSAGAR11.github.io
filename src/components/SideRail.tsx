@@ -3,7 +3,7 @@ import { profile } from "@/content/site";
 // Desktop-only vertical link pinned to the left edge.
 export function SideRail() {
   return (
-    <div className="fixed bottom-10 left-6 z-30 hidden xl:block">
+    <div className="fixed bottom-10 left-6 z-30 hidden min-[1400px]:block">
       <a
         href={profile.github}
         target="_blank"

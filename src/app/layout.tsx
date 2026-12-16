@@ -25,11 +25,11 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
   title: `${profile.name} — ${profile.role}`,
-  description: `${profile.role} and Open Library contributor. I find the bug, file it, fix it.`,
+  description: `${profile.name}, ${profile.role}. Distributed systems, RAG and AI code review. ${profile.availability}.`,
   alternates: { canonical: "/" },
   openGraph: {
     title: `${profile.name} — ${profile.role}`,
-    description: "I find the bug, file it, fix it.",
+    description: "Backends that hold up. AI that checks itself.",
     url: "/",
     type: "website",
     images: [{ url: "/mohit-portrait.jpg", width: 800, height: 1000, alt: profile.name }],

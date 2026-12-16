@@ -5,12 +5,12 @@ import { useRef } from "react";
 import { PRELOADER_SEEN_KEY, signalIntro } from "@/lib/intro";
 import { gsap, registerGsap } from "@/lib/motion";
 
-// A real trail from bugTrails in content/site.ts.
+// The services behind the hero's demo, from typeahead-system's docker-compose.yml.
 const LINES = [
-  { prefix: "$", text: "trace hyperjump-io/json-schema", tone: "text-bone" },
-  { prefix: "found", text: "an invalid schema passes on the 2nd run", tone: "text-muted" },
-  { prefix: "filed", text: "issue #133", tone: "text-muted" },
-  { prefix: "fixed", text: "PR #134 merged", tone: "text-merged" },
+  { prefix: "$", text: "docker compose up", tone: "text-bone" },
+  { prefix: "ready", text: "redis, 450 points on the hash ring", tone: "text-muted" },
+  { prefix: "ready", text: "kafka, postgres", tone: "text-muted" },
+  { prefix: "open", text: "localhost:5173", tone: "text-merged" },
 ] as const;
 
 // Plays once per session, as an entrance. The inline script in layout.tsx adds
@@ -62,7 +62,7 @@ export function Preloader() {
     >
       <pre className="max-w-full font-mono text-xs leading-7 whitespace-pre-wrap sm:text-base">
         {LINES.map((line) => (
-          <div key={line.prefix} data-line className={line.tone}>
+          <div key={line.text} data-line className={line.tone}>
             <span className={`inline-block w-14 ${line.prefix === "$" ? "text-amber" : "text-dim"}`}>{line.prefix}</span>
             {line.text}
           </div>

@@ -1,9 +1,12 @@
+import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
+
+const github = JSON.parse(readFileSync("src/content/github.json", "utf8")) as { stats: { mergedPrs: number } };
 
 test.describe("home page", () => {
   test("hero headline has a single readable accessible name", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("I find the bug, file it, fix it.");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("Backends that hold up. AI that checks itself.");
   });
 
   test("hero headline becomes visible after the intro", async ({ page }) => {
@@ -27,7 +30,7 @@ test.describe("home page", () => {
     await page.locator("html[data-intro='done']").waitFor({ timeout: 6000 });
     const nav = page.getByRole("navigation", { name: "Sections" });
     await nav.getByRole("link", { name: "Work" }).click();
-    await expect(page.locator("#work")).toBeInViewport({ ratio: 0.2, timeout: 5000 });
+    await expect(page.locator("#work-heading")).toBeInViewport({ timeout: 5000 });
     await expect(nav.getByRole("link", { name: "Work" })).toHaveAttribute("aria-current", "true", { timeout: 5000 });
     if (isMobile) await expect(nav.getByRole("link", { name: "Index" })).toBeHidden();
   });
@@ -60,30 +63,82 @@ test.describe("home page", () => {
     await expect(issueLink).toHaveCSS("opacity", "1");
   });
 
-  test("project video opens in a dialog, closes on Escape and returns focus", async ({ page }) => {
+  test("projects are listed in the chosen order", async ({ page }) => {
     await page.goto("/");
-    const play = page.getByRole("button", { name: /^Watch the demo of PRism/ });
-    await play.scrollIntoViewIfNeeded();
-    await expect(play).toBeVisible({ timeout: 6000 });
-    await play.click();
+    await expect(page.locator("#work article h3")).toHaveText(["Notebook LM", "PRism", "RecruitAI", "Search Typeahead"]);
+  });
 
-    const dialog = page.getByRole("dialog", { name: "PRism demo video" });
-    await expect(dialog).toBeVisible();
-    await expect(dialog.locator("video")).toHaveAttribute("aria-describedby", /.+/);
-    // Located by src, not role: once closed, the dialog leaves the accessibility tree.
-    const video = page.locator('video[src="/videos/prism.mp4"]');
-    await expect(video).toHaveCount(1);
+  test("a chapter jumps the video, and pausing holds after scrolling away", async ({ page }) => {
+    await page.goto("/");
+    await page.locator("html[data-intro='done']").waitFor({ timeout: 6000 });
+    const project = page.locator("#prism");
+    const video = project.locator("video");
+    await project.getByRole("button", { name: /On every pull request/ }).click();
+    await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThanOrEqual(13.75);
+    await expect(project.getByRole("button", { name: /On every pull request/ })).toHaveAttribute("aria-current", "true");
+    expect(await video.evaluate((v: HTMLVideoElement) => v.muted)).toBe(true);
+    await expect(video).toBeInViewport({ ratio: 0.6 }); // also on phones, where it scrolls away from its chapters
 
-    await page.keyboard.press("Escape");
-    await expect(dialog).toBeHidden();
-    await expect(play).toBeFocused();
+    await project.getByRole("button", { name: "Pause the PRism demo" }).click();
+    await page.locator("#contact").scrollIntoViewIfNeeded();
+    await video.scrollIntoViewIfNeeded();
+    await expect(project.getByRole("button", { name: "Play the PRism demo" })).toBeVisible();
     expect(await video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
   });
 
-  test("hero stats end on their real values", async ({ page }) => {
+  test("sound turns off once a video leaves the screen", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator("[data-count]").first()).toHaveText("10", { timeout: 6000 });
-    await expect(page.locator("[data-count]").first()).toHaveCSS("opacity", "1");
+    await page.locator("html[data-intro='done']").waitFor({ timeout: 6000 });
+    const project = page.locator("#notebooklm");
+    const isMuted = () => project.locator("video").evaluate((v: HTMLVideoElement) => v.muted);
+    await project.getByRole("button", { name: "Sound on" }).click();
+    expect(await isMuted()).toBe(false);
+    await page.locator("#contact").scrollIntoViewIfNeeded();
+    await expect.poll(isMuted).toBe(true);
+  });
+
+  test("a project switches between its demo and its architecture", async ({ page }) => {
+    await page.goto("/");
+    const project = page.locator("#typeahead");
+    await project.getByRole("button", { name: "architecture" }).click();
+    await expect(project.getByText("450 points pick the cache node")).toBeVisible();
+    await expect(project.locator("video")).toBeHidden();
+    await project.getByRole("button", { name: "demo", exact: true }).click();
+    await expect(project.locator("video")).toBeVisible();
+  });
+
+  test("open source stats end on their real values", async ({ page }) => {
+    await page.goto("/");
+    const merged = page.locator("#open-source [data-count]").first();
+    await expect(merged).toHaveText(String(github.stats.mergedPrs), { timeout: 6000 });
+    await expect(merged).toHaveCSS("opacity", "1");
+  });
+
+  test("killing a cache node moves its keys, and restarting brings them back", async ({ page }) => {
+    await page.goto("/");
+    await page.locator("html[data-intro='done']").waitFor({ timeout: 6000 });
+    const demo = page.getByRole("group", { name: "Interactive model of a distributed cache" });
+
+    await demo.getByRole("button", { name: /Redis-B.*Kill/ }).click();
+    await expect(demo.getByRole("button", { name: /Redis-B\s*, 0 keys\. Restart/ })).toBeVisible();
+    await expect(demo.getByText("Keys moved")).toBeVisible();
+
+    await demo.getByRole("button", { name: /Redis-B.*Restart/ }).click();
+    await expect(demo.getByRole("button", { name: /Redis-B\s*, [1-9]\d* keys\. Kill/ })).toBeVisible();
+  });
+
+  test("typing suggests words and a search goes through the queue", async ({ page }) => {
+    await page.goto("/");
+    await page.locator("html[data-intro='done']").waitFor({ timeout: 6000 });
+    const demo = page.getByRole("group", { name: "Interactive model of a distributed cache" });
+    const input = demo.getByRole("textbox", { name: "Search term" });
+
+    await input.fill("redi");
+    await expect(demo.getByRole("list", { name: "Suggestions" }).getByRole("button", { name: /^redis/ })).toBeVisible();
+    await input.press("Enter");
+    await expect(demo.getByText("1 queued")).toBeVisible();
+    await expect(demo.getByText(/Batch writer: 1 search in one upsert/).first()).toBeVisible({ timeout: 6000 });
+    await expect(input).toHaveValue("redi"); // the self-running demo has let go
   });
 
   for (const width of [320, 390, 768, 1440]) {

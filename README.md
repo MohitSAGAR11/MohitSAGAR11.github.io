@@ -1,6 +1,6 @@
 # Mohit Sagar — portfolio
 
-A single-page portfolio built around one line: _I find the bug, file it, fix it._
+A single-page portfolio built around one line: _Backends that hold up. AI that checks itself._
 The design direction and motion rules are in [DESIGN.md](DESIGN.md).
 
 ## Stack
@@ -39,27 +39,31 @@ with `GITHUB_TOKEN` does not trigger other workflows. The sync date changes on e
 a commit each week, which keeps the repository active. GitHub pauses scheduled workflows after 60 days
 without activity.
 
-The bug-trail stories and project write-ups stay hand-written in `src/content/site.ts`.
+The bug-trail stories and project write-ups stay hand-written in `src/content/`.
 
 **Custom domain, optional:** add a `public/CNAME` file containing the domain, point its DNS at GitHub
 Pages, and change `siteUrl` in `src/content/site.ts`.
 
+## Hero demo
+
+The hero runs a small simulation of [typeahead-system](https://github.com/MohitSAGAR11/typeahead-system) in the
+browser: the same FNV-1a hash ring, with the cache, Kafka queue and Postgres simulated. The logic is pure and tested
+in `src/lib/typeahead/`; `src/components/hero/` draws it. `src/content/typeahead-words.json` is a filtered subset of
+that repo's word-frequency dataset.
+
 ## Project videos
 
-Every project on the site has a 20 to 25-second demo clip made with the
-[`/brag`](https://github.com/latent-spaces/brag) skill (`/brag-slim`). The 1080p masters, storyboards,
-share copy and the scripts that build them live in `brag-output/`, which is gitignored. Scenes are
-rendered frame by frame with Playwright (PRism and Notebook LM from their real components), the
-soundtrack is synthesised in Python, and ffmpeg encodes the result.
-The site uses 720p copies in `public/videos/`. To add one, put `<slug>.mp4` and `<slug>.jpg` there and
-set `video` on the project in `src/content/site.ts`, including a transcript of the on-screen text.
+Each project has a 20 to 25 second clip made with the [`/brag`](https://github.com/latent-spaces/brag) skill. The 1080p
+masters, storyboards and build scripts live in `brag-output/`, which is gitignored. The site uses 720p copies:
+`public/videos/<slug>.mp4` and `<slug>.jpg`. Chapters, architecture and a transcript of the on-screen text are set per
+project in `src/content/projects.ts`. Clips play muted while on screen and stay paused once paused.
 
 ## Editing content
 
 The portrait in `public/` is generated from `assets/mohit.png`:
 `python scripts/grade_portrait.py assets/mohit.png public/mohit-portrait.jpg public/mohit-color.jpg`
 
-Copy, projects, bug trails, stack and links live in `src/content/site.ts`. Live GitHub numbers
+Copy, bug trails and links live in `src/content/site.ts`, projects in `projects.ts` and skills in `skills.ts`. Live GitHub numbers
 come from `src/content/github.json`; don't edit that file by hand, the weekly sync overwrites it.
 Leave any of `linkedin`, `resume`, `photo` or `photoHover` as `""` to hide it.
 

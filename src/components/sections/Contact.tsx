@@ -1,12 +1,12 @@
-import { githubSyncedAt, profile, socials } from "@/content/site";
+import { githubSyncedAt, profile, resumeUrl, socials } from "@/content/site";
 import { formatDate } from "@/lib/text";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { SectionLabel } from "./SectionLabel";
 
 const HEADING = [
-  { text: "Got a bug", tone: "bright" },
-  { text: "for me?", tone: "accent" },
+  { text: "Need a backend", tone: "bright" },
+  { text: "that holds up?", tone: "accent" },
 ] as const;
 
 export function Contact() {
@@ -17,16 +17,19 @@ export function Contact() {
 
   return (
     <footer id="contact" aria-labelledby="contact-heading" className="relative border-t border-line">
-      <div className="mx-auto max-w-7xl px-5 pt-32 pb-12 sm:px-8 sm:pt-44">
+      <div className="mx-auto max-w-7xl px-5 pt-12 pb-12 sm:px-8 sm:pt-16">
         <SectionLabel index="05">Contact</SectionLabel>
-        <SplitHeading id="contact-heading" lines={HEADING} className="text-[clamp(4rem,15vw,13rem)]" />
+        <SplitHeading id="contact-heading" lines={HEADING} className="text-[clamp(3rem,10.5vw,9.5rem)]" />
 
         <p className="mt-10 max-w-lg text-lg text-muted">
-          I&apos;m looking for backend and AI internships, and I&apos;m always happy to talk about a gnarly issue in a
-          project I contribute to.
+          I&apos;m looking for backend and AI internships. Send me an email, or start with my{" "}
+          <a href={resumeUrl} target="_blank" rel="noopener noreferrer" className="text-bone underline decoration-dim underline-offset-4 hover:decoration-amber">
+            resume
+          </a>
+          .
         </p>
 
-        <div className="mt-12">
+        <div className="mt-10">
           <Magnetic strength={0.15}>
             <a
               href={primary.href}
@@ -43,7 +46,7 @@ export function Contact() {
           </Magnetic>
         </div>
 
-        <div className="mt-32 flex flex-col gap-6 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-16 flex flex-col gap-6 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-col gap-1 font-mono text-xs text-muted">
             <p>Designed &amp; built by {profile.name}.</p>
             <p>GitHub data synced {formatDate(githubSyncedAt)}.</p>

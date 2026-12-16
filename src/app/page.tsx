@@ -3,7 +3,7 @@ import { Contact } from "@/components/sections/Contact";
 import { Hero } from "@/components/sections/Hero";
 import { Marquee } from "@/components/sections/Marquee";
 import { OpenSource } from "@/components/sections/OpenSource";
-import { Stack } from "@/components/sections/Stack";
+import { Skills } from "@/components/sections/Skills";
 import { Work } from "@/components/sections/Work";
 
 export default function Home() {
@@ -13,9 +13,9 @@ export default function Home() {
         <Hero />
         <Marquee />
         <About />
-        <OpenSource />
+        <Skills />
         <Work />
-        <Stack />
+        <OpenSource />
       </main>
       <Contact />
     </>
