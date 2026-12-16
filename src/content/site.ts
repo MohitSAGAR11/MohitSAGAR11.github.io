@@ -155,13 +155,13 @@ export const projects: readonly Project[] = [
     repo: `${GITHUB}/PRism`,
     live: "https://prism-demo-0cud.onrender.com",
     preview: ["$ prism-reviewer review", "propose → refute → gate", "PR head code never executed", "field test: 3/3 on the right line", "✓ 405 Vitest tests"],
-    // Made with /brag; masters and storyboard in brag-output/prism (not deployed).
+    // Made with /brag; masters and storyboard in brag-output/prism-v2 (not deployed).
     video: {
       src: "/videos/prism.mp4",
       poster: "/videos/prism.jpg",
-      seconds: 20,
+      seconds: 25,
       transcript:
-        "A pull request fills with twenty vague AI comments: 20 AI comments, 4 real. PRism: the AI reviewer that tries to prove itself wrong. Pass 1 finds, pass 2 tries to refute: of five findings, one is refuted, one falls below the confidence bar, three are posted. 3/3 comments on the exact line, including an off-by-one on line 14 with a suggested fix. An empty review is a correct review. GitHub Action and CLI, github.com/MohitSAGAR11/PRism.",
+        "An AI reviewer was 90% sure: the code uses 4 spaces for indentation. A second one checked: refuted, the code uses tabs for indentation, as shown on line 25. From a real PRism review of chalk/chalk #681. A code reviewer that argues with itself. Your key, your models: the settings form takes a key from OpenRouter, OpenAI, Groq, Together or any OpenAI-compatible URL, plus one model that finds problems and one that tries to refute them. On every pull request, as a GitHub App or Action: an off-by-one loop bound is flagged on line 14 of src/orders.ts with a suggested change. Or before you push, from the command line: prism-reviewer review reports 1 issue in 1 file, and 1 more raised, then refuted on a second look. Let it argue before it comments. github.com/MohitSAGAR11/PRism.",
     },
   },
   {
@@ -202,18 +202,18 @@ export const projects: readonly Project[] = [
   {
     slug: "notebooklm",
     title: "Notebook LM",
-    summary: "A full RAG pipeline: upload documents, chunk and embed them, then chat with answers grounded in your own files.",
-    tags: ["JavaScript", "RAG", "Embeddings"],
+    summary: "Ask a document questions and check every answer. Each question is searched three ways, an LLM reranks the results, and the answer is written only from the best five passages. Every passage is numbered and opens in full, so you can read where an answer came from.",
+    tags: ["JavaScript", "React", "Express", "Pinecone", "RAG", "Embeddings"],
     repo: `${GITHUB}/Notebook-LM`,
     live: "https://rag-notebook-lm.netlify.app/",
-    preview: ["upload your documents", "chunk → embed → store", "retrieve by similarity", "answer from your own files", "✓ live on Netlify"],
-    // Made with /brag; masters and storyboard in brag-output/notebooklm (not deployed).
+    preview: ["upload a PDF or .txt", "chunk → embed locally → Pinecone", "1 question → 3 searches → LLM rerank", "answer from the best 5 passages", "✓ every answer shows its sources"],
+    // Made with /brag; masters and storyboard in brag-output/notebooklm-v2 (not deployed).
     video: {
       src: "/videos/notebooklm.mp4",
       poster: "/videos/notebooklm.jpg",
       seconds: 20,
       transcript:
-        "A README is uploaded to the Notebook-LLM workspace and split into 6 chunks. Chat with your documents. Notebook-LLM, a retrieval-augmented generation application: upload a PDF or TXT, get grounded answers. Three searches, one reranked top 5: the question is expanded into three variants, candidates are merged and an LLM scores them 0 to 10, keeping the top 5. Answers from your file: the chat answers that documents are split into 800-character chunks with a 150-character overlap. Temperature 0.1, no guessing. github.com/MohitSAGAR11/Notebook-LM.",
+        "How old must the President be? 35. Says who? A copy of the US Constitution is dropped into Notebook-LLM, uploaded and indexed as 43 passages. The same question is typed, and it answers: the President must be at least 35 years old, with five numbered sources. Source 2 opens: passage 26 of 43, where no person is eligible who shall not have attained to the Age of thirty five Years. Article two. Every answer opens to the exact passage it came from. Ask your documents: PDF or text, answers with their sources. rag-notebook-lm.netlify.app.",
     },
   },
 ];

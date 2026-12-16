@@ -46,10 +46,11 @@ Pages, and change `siteUrl` in `src/content/site.ts`.
 
 ## Project videos
 
-PRism and CodeFang have 20-second demo clips made with the
+Every project on the site has a 20 to 25-second demo clip made with the
 [`/brag`](https://github.com/latent-spaces/brag) skill (`/brag-slim`). The 1080p masters, storyboards,
-share copy and the scripts that build them (scene HTML rendered frame by frame with Playwright,
-soundtrack synthesised in Python, encoded with ffmpeg) live in `brag-output/`, which is gitignored.
+share copy and the scripts that build them live in `brag-output/`, which is gitignored. Scenes are
+rendered frame by frame with Playwright (PRism and Notebook LM from their real components), the
+soundtrack is synthesised in Python, and ffmpeg encodes the result.
 The site uses 720p copies in `public/videos/`. To add one, put `<slug>.mp4` and `<slug>.jpg` there and
 set `video` on the project in `src/content/site.ts`, including a transcript of the on-screen text.
 
