@@ -150,11 +150,11 @@ export const projects: readonly Project[] = [
     slug: "prism",
     title: "PRism",
     summary:
-      "A precision-first AI code reviewer, run as a GitHub Action or CLI. One model proposes defects, a second tries to refute each, and only survivors are posted inline. PR code is treated as untrusted and never executed. In a field test all 3 of its comments landed on the right line, and one flagged a real bug nobody had planted.",
-    tags: ["TypeScript", "GitHub Actions", "OpenRouter", "Octokit", "Zod", "Vitest"],
+      "A precision-first AI code reviewer that runs as a GitHub App, a GitHub Action or a CLI. One model proposes defects, a second tries to refute each, and only survivors are posted inline. Bring your own API key and any OpenAI-compatible model. PR code is treated as untrusted and never executed. In a field test all 3 of its comments landed on the right line, and one flagged a real bug nobody had planted.",
+    tags: ["TypeScript", "GitHub App", "Hono", "React", "MongoDB", "Vitest"],
     repo: `${GITHUB}/PRism`,
     live: "https://prism-demo-0cud.onrender.com",
-    preview: ["on: pull_request", "propose → refute → gate", "PR head code never executed", "field test: 3/3 on the right line", "✓ 156 Vitest tests"],
+    preview: ["$ prism-reviewer review", "propose → refute → gate", "PR head code never executed", "field test: 3/3 on the right line", "✓ 405 Vitest tests"],
     // Made with /brag; masters and storyboard in brag-output/prism (not deployed).
     video: {
       src: "/videos/prism.mp4",
