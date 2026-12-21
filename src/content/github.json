@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-14",
+  "syncedAt": "2026-12-21",
   "stats": {
     "mergedPrs": 28,
     "issuesFiled": 27,
@@ -208,14 +208,6 @@
     },
     {
       "repo": "hyperjump-io/json-schema",
-      "number": 178,
-      "title": "Report a failing keyword in BASIC when its subschemas didn't say why",
-      "date": "2026-11-23",
-      "status": "review",
-      "href": "https://github.com/hyperjump-io/json-schema/pull/178"
-    },
-    {
-      "repo": "hyperjump-io/json-schema",
       "number": 176,
       "title": "Find the keyword that applies a reference schema in keywordApplying",
       "date": "2026-11-23",
@@ -232,30 +224,38 @@
     },
     {
       "repo": "hyperjump-io/json-schema",
-      "number": 172,
-      "title": "Stop following references that lead back to themselves in effectOf",
-      "date": "2026-11-23",
-      "status": "review",
-      "href": "https://github.com/hyperjump-io/json-schema/pull/172"
-    },
-    {
-      "repo": "hyperjump-io/json-schema",
       "number": 169,
       "title": "Throw when a file bundle's 'id' would break its references",
       "date": "2026-11-23",
       "status": "review",
       "href": "https://github.com/hyperjump-io/json-schema/pull/169"
+    },
+    {
+      "repo": "hyperjump-io/json-schema",
+      "number": 167,
+      "title": "Report identifiers that can't be parsed as a URL",
+      "date": "2026-11-23",
+      "status": "review",
+      "href": "https://github.com/hyperjump-io/json-schema/pull/167"
+    },
+    {
+      "repo": "internetarchive/infogami",
+      "number": 288,
+      "title": "perf(readquery): cache datatype lookups on the type's revision",
+      "date": "2026-11-11",
+      "status": "review",
+      "href": "https://github.com/internetarchive/infogami/pull/288"
     }
   ],
   "prStatus": {
     "https://github.com/internetarchive/openlibrary/pull/14881": "review",
-    "https://github.com/hyperjump-io/json-schema/pull/178": "review",
+    "https://github.com/hyperjump-io/json-schema/pull/178": "closed",
     "https://github.com/hyperjump-io/json-schema/pull/176": "review",
     "https://github.com/hyperjump-io/json-schema/pull/174": "review",
-    "https://github.com/hyperjump-io/json-schema/pull/172": "review",
+    "https://github.com/hyperjump-io/json-schema/pull/172": "closed",
     "https://github.com/hyperjump-io/json-schema/pull/169": "review",
     "https://github.com/hyperjump-io/json-schema/pull/167": "review",
-    "https://github.com/hyperjump-io/json-schema/pull/164": "review",
+    "https://github.com/hyperjump-io/json-schema/pull/164": "closed",
     "https://github.com/hyperjump-io/json-schema/pull/162": "merged",
     "https://github.com/hyperjump-io/json-schema/pull/161": "merged",
     "https://github.com/internetarchive/openlibrary/pull/14594": "merged",
